@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Código da Ciência — 50 Perguntas Que Vão Mudar Sua Visão da Realidade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            surface: '#0D1322',
+            surfaceAlt: '#131C33',
+            cyanNeon: '#00F5D4',
+            violetNeon: '#7B2CBF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070B14;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .cosmos-grid {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(0, 245, 212, 0.11), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(123, 44, 191, 0.18), transparent 42%),
+        linear-gradient(to right, rgba(0, 245, 212, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(123, 44, 191, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(19, 28, 51, 0.88) 0%, rgba(13, 19, 34, 0.94) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .neon-cyan {
+      box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.35), 0 14px 36px -14px rgba(0, 245, 212, 0.35);
+    }
+
+    .neon-violet {
+      box-shadow: 0 0 0 1px rgba(123, 44, 191, 0.45), 0 14px 36px -14px rgba(123, 44, 191, 0.42);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070B14; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="cosmos-grid min-h-screen antialiased selection:bg-[#00F5D4]/25 selection:text-[#00F5D4]">
+
+  <!-- Toast de feedback -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-[#00F5D4]/50 bg-[#0D1322]/95 px-4 py-3 text-sm font-medium text-white shadow-2xl"
+  >
+    <div class="flex items-center gap-2.5">
+      <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00F5D4]"></span>
+      <span id="toastText">Pronto.</span>
+    </div>
+  </div>
+
+  <!-- Modal de Login ADM -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 px-4 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 neon-violet">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#00F5D4]">Área Privada</p>
+          <h2 class="mt-1 text-xl font-extrabold text-white">Acesso ADM</h2>
+        </div>
+        <button type="button" id="closeAdminModalBtn" class="rounded-xl border border-slate-700 bg-[#070B14] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white">
+          Fechar
+        </button>
+      </div>
+
+      <form id="adminLoginForm" class="mt-4 space-y-4">
+        <div>
+          <label for="adminPinInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+            PIN / Senha de Administrador
+          </label>
+          <input
+            id="adminPinInput"
+            type="password"
+            placeholder="CDC-ADM-2026"
+            class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070B14] px-4 py-3 font-mono text-sm text-white placeholder-slate-500 outline-none focus:border-[#00F5D4]"
+          />
+          <p class="mt-1.5 text-[11px] text-slate-400">
+            Padrão inicial: <span class="font-mono font-bold text-[#00F5D4]">CDC-ADM-2026</span>
+          </p>
+        </div>
+        <p id="adminLoginError" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"></p>
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-[#00F5D4] px-5 py-3 text-sm font-extrabold text-[#070B14] transition hover:brightness-110"
+        >
+          Entrar no Painel ADM
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. TELA INICIAL LIMPA (E-MAIL + CHAVE DE ACESSO)          -->
+  <!-- ========================================================= -->
+  <section id="heroScreen" class="relative flex min-h-screen flex-col justify-between px-4 py-8 sm:px-8">
+    <header class="mx-auto flex w-full max-w-5xl items-center gap-3">
+      <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#00F5D4]/50 bg-[#0D1322] font-mono text-base font-bold text-[#00F5D4] neon-cyan">
+        { }
+      </div>
+      <div>
+        <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#00F5D4]">Código da Ciência</p>
+        <p class="text-sm font-bold text-white">50 Perguntas Que Vão Mudar Sua Visão da Realidade</p>
+      </div>
+    </header>
+
+    <main class="mx-auto my-8 w-full max-w-lg">
+      <div class="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-9 neon-violet">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#7B2CBF]/25 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-[#00F5D4]/15 blur-3xl"></div>
+
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#00F5D4]/40 bg-[#00F5D4]/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#00F5D4]">
+          Ativação do Comprador
+        </span>
+
+        <h1 class="mt-4 font-mono text-lg font-extrabold leading-snug text-white sm:text-2xl">
+          “Não leia para encontrar respostas prontas. Leia para começar a questioná-las.”
+        </h1>
+
+        <form id="buyerActivationForm" class="mt-6 space-y-4" novalidate>
+          <div>
+            <label for="buyerEmailInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              E-mail
+            </label>
+            <input
+              id="buyerEmailInput"
+              type="email"
+              required
+              placeholder="seuemail@exemplo.com"
+              class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070B14] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00F5D4]"
+            />
+          </div>
+
+          <div>
+            <label for="buyerCodeInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Chave de Acesso
+            </label>
+            <input
+              id="buyerCodeInput"
+              type="text"
+              required
+              placeholder="CDC-XXXX-XXXX"
+              class="mt-1.5 w-full rounded-xl border border-slate-700 bg-[#070B14] px-4 py-3 font-mono text-sm uppercase text-white placeholder-slate-500 outline-none focus:border-[#00F5D4]"
+            />
+          </div>
+
+          <p id="buyerAccessStatus" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"></p>
+
+          <button
+            type="submit"
+            class="w-full rounded-2xl bg-[#00F5D4] px-6 py-3.5 text-sm font-extrabold text-[#070B14] transition hover:brightness-110 active:scale-[0.99] neon-cyan"
+          >
+            Ativar e Entrar →
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+      <span>Dados salvos localmente neste navegador/dispositivo (GitHub Pages estático).</span>
+      <button
+        type="button"
+        id="openAdminFooterBtn"
+        class="rounded-lg border border-slate-800 bg-[#0D1322]/80 px-3 py-1.5 font-mono text-[11px] text-slate-400 transition hover:border-[#7B2CBF]/60 hover:text-purple-200"
+      >
+        Acesso ADM
+      </button>
+    </footer>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- LABORATÓRIO INTERATIVO + PAINEL ADM                       -->
+  <!-- ========================================================= -->
+  <div id="labShell" class="hidden min-h-screen flex-col lg:flex-row">
+    <!-- Topbar mobile -->
+    <header class="sticky top-0 z-30 flex items-center justify-between border-b border-slate-800/90 bg-[#070B14]/90 px-4 py-3 backdrop-blur lg:hidden">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#00F5D4]/50 bg-[#0D1322] font-mono text-sm font-bold text-[#00F5D4]">
+          { }
+        </span>
+        <div>
+          <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#00F5D4]">Código da Ciência</p>
+          <p class="text-sm font-bold text-white">50 Perguntas</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="openDrawerBtn" class="rounded-xl border border-slate-700 bg-[#0D1322] px-3 py-2 text-xs font-semibold text-white">Menu</button>
+        <button type="button" id="logoutMobileBtn" class="rounded-xl border border-[#7B2CBF]/60 bg-[#7B2CBF]/15 px-3 py-2 text-xs font-semibold text-purple-100">Sair</button>
+      </div>
+    </header>
+
+    <div id="drawerBackdrop" class="fixed inset-0 z-30 hidden bg-black/65 lg:hidden"></div>
+
+    <!-- Barra lateral -->
+    <aside
+      id="sidebarDrawer"
+      class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col justify-between border-r border-slate-800/90 bg-[#0D1322]/95 p-5 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+    >
+      <div class="space-y-5 overflow-y-auto pr-1">
+        <div class="flex items-center gap-3 rounded-2xl border border-slate-800 bg-[#070B14]/85 p-3.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00F5D4]/50 bg-[#0D1322] font-mono text-sm font-bold text-[#00F5D4]">
+            { }
+          </div>
+          <div class="min-w-0">
+            <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#00F5D4]">Código da Ciência</p>
+            <p id="sidebarBuyerEmail" class="truncate text-xs font-bold text-white">Comprador</p>
+            <p id="sidebarBuyerKey" class="truncate font-mono text-[10px] text-slate-400">CDC-XXXX-XXXX</p>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5" aria-label="Seções do laboratório">
+          <button type="button" data-nav="manifesto" class="nav-item flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition">
+            <span>Manifesto</span>
+            <span class="font-mono text-[10px] text-slate-400">PDF</span>
+          </button>
+          <button type="button" data-nav="perguntas" class="nav-item flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition">
+            <span>Perguntas (50)</span>
+            <span id="navCountExplored" class="font-mono text-xs text-[#00F5D4]">0/50</span>
+          </button>
+          <button type="button" data-nav="tarefas" class="nav-item flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition">
+            <span>Missões Práticas</span>
+            <span id="navCountMissions" class="font-mono text-xs text-purple-300">0/4</span>
+          </button>
+          <button type="button" data-nav="desafio" class="nav-item flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition">
+            <span>Desafio Relâmpago</span>
+            <span class="rounded bg-[#00F5D4]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#00F5D4]">2m</span>
+          </button>
+          <button type="button" data-nav="caderno" class="nav-item flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition">
+            <span>Caderno do Explorador</span>
+            <span id="navCountNotes" class="font-mono text-xs text-slate-300">0</span>
+          </button>
+          <button type="button" id="sidebarAdminBtn" class="flex w-full items-center justify-between rounded-xl border border-[#7B2CBF]/50 bg-[#7B2CBF]/15 px-3.5 py-2.5 text-left text-sm font-bold text-purple-100 transition hover:bg-[#7B2CBF]/25">
+            <span>Painel ADM</span>
+            <span id="adminLockBadge" class="font-mono text-[10px] text-[#00F5D4]">PIN</span>
+          </button>
+        </nav>
+
+        <!-- Progresso & XP -->
+        <div class="rounded-2xl border border-slate-800 bg-[#070B14]/80 p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-300">Progresso Geral</span>
+            <span id="sidebarProgressPct" class="font-mono font-bold text-[#00F5D4]">0%</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="sidebarProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#00F5D4] to-[#7B2CBF] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between border-t border-slate-800/80 pt-2.5 text-xs">
+            <span class="text-slate-400">XP acumulado</span>
+            <span id="sidebarXp" class="font-mono font-bold text-purple-300">0 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 border-t border-slate-800 pt-4">
+        <button type="button" id="switchKeyBtn" class="w-full rounded-xl border border-slate-700 bg-[#070B14] px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#00F5D4]/60">
+          Sair / Trocar chave
+        </button>
+        <p class="text-[10px] leading-relaxed text-slate-500">
+          Armazenamento local ativo. Em GitHub Pages estático, dados ficam no navegador/dispositivo.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <div class="flex min-w-0 flex-1 flex-col justify-between">
+      <main class="px-4 py-6 sm:px-8 sm:py-8">
+        <div class="mx-auto max-w-6xl space-y-6">
+
+          <!-- Avisos de status da chave -->
+          <div id="revokedBanner" class="hidden rounded-2xl border border-rose-500/50 bg-rose-500/15 p-4 text-xs text-rose-100">
+            <strong class="font-bold text-rose-200">Chave revogada:</strong> Este acesso foi revogado no Painel ADM. O modo leitura permanece disponível, mas novas alterações ficam bloqueadas.
+          </div>
+          <div id="pausedBanner" class="hidden rounded-2xl border border-amber-500/50 bg-amber-500/15 p-4 text-xs text-amber-100">
+            <strong class="font-bold text-amber-200">Chave pausada:</strong> Este acesso está temporariamente pausado no Painel ADM.
+          </div>
+
+          <!-- Faixa de estatísticas -->
+          <section class="glass-panel grid grid-cols-2 gap-3 rounded-3xl p-4 sm:grid-cols-4 sm:p-5">
+            <div class="rounded-2xl border border-slate-800/90 bg-[#070B14]/70 p-3.5">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Exploradas</p>
+              <p id="statExplored" class="mt-1 font-mono text-2xl font-extrabold text-[#00F5D4]">0 / 50</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800/90 bg-[#070B14]/70 p-3.5">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Reflexões Salvas</p>
+              <p id="statAnswers" class="mt-1 font-mono text-2xl font-extrabold text-white">0</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800/90 bg-[#070B14]/70 p-3.5">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Missões Concluídas</p>
+              <p id="statMissions" class="mt-1 font-mono text-2xl font-extrabold text-purple-300">0 / 4</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800/90 bg-[#070B14]/70 p-3.5">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Nível &amp; XP</p>
+              <p id="statLevelXp" class="mt-1 font-mono text-lg font-extrabold text-[#00F5D4]">Nv. 1 • 0 XP</p>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- MANIFESTO DO PDF                                      -->
+          <!-- ===================================================== -->
+          <section id="sec-manifesto" class="lab-section hidden space-y-5">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 neon-violet space-y-5">
+              <span class="inline-flex rounded-full border border-[#00F5D4]/40 bg-[#00F5D4]/10 px-3 py-1 font-mono text-xs font-bold text-[#00F5D4]">
+                ANTES DE COMEÇAR
+              </span>
+              <h2 class="font-mono text-2xl font-extrabold text-white sm:text-3xl">
+                “Não leia para encontrar respostas prontas. Leia para começar a questioná-las.”
+              </h2>
+              <p class="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Este não é um livro para dizer no que você deve acreditar. É um convite à curiosidade. Algumas perguntas têm respostas científicas sólidas. Outras continuam abertas. E algumas ficam na fronteira entre ciência e filosofia.
+              </p>
+              <div class="rounded-2xl border-l-4 border-[#00F5D4] bg-[#070B14]/85 p-5 text-sm text-slate-200">
+                Leia a pergunta. Pare. Pense na sua resposta. Só depois leia a explicação. Se uma página fizer você pensar <em>“caramba...”</em>, ela cumpriu seu papel.
+              </div>
+              <button type="button" id="goToQuestionsFromManifestoBtn" class="rounded-2xl bg-[#00F5D4] px-6 py-3.5 text-sm font-extrabold text-[#070B14] hover:brightness-110">
+                Começar pelas 50 perguntas →
+              </button>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- SEÇÃO A: CATÁLOGO DAS 50 PERGUNTAS                    -->
+          <!-- ===================================================== -->
+          <section id="sec-perguntas" class="lab-section space-y-5">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+                <div>
+                  <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#00F5D4]">Catálogo Oficial • 50 Perguntas</p>
+                  <h2 class="mt-1 text-2xl font-extrabold text-white">50 Perguntas Que Vão Mudar Sua Visão da Realidade</h2>
+                </div>
+                <select id="statusFilterSelect" class="rounded-xl border border-slate-700 bg-[#070B14] px-3 py-2 text-xs font-semibold text-slate-200 outline-none focus:border-[#00F5D4]">
+                  <option value="all">Status: Todas</option>
+                  <option value="unexplored">Não concluídas</option>
+                  <option value="explored">Concluídas</option>
+                  <option value="answered">Com reflexão escrita</option>
+                </select>
+              </div>
+
+              <div class="grid gap-3 md:grid-cols-3">
+                <div class="md:col-span-2">
+                  <label for="searchQuestionsInput" class="sr-only">Pesquisar perguntas</label>
+                  <input
+                    id="searchQuestionsInput"
+                    type="search"
+                    placeholder="Buscar por número (01..50), tema ou palavra-chave (tempo, buraco negro, memória, IA)..."
+                    class="w-full rounded-xl border border-slate-700 bg-[#070B14] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00F5D4]"
+                  />
+                </div>
+                <div>
+                  <label for="categoryFilterSelect" class="sr-only">Filtrar por tema</label>
+                  <select
+                    id="categoryFilterSelect"
+                    class="w-full rounded-xl border border-slate-700 bg-[#070B14] px-4 py-3 text-sm font-medium text-white outline-none focus:border-[#00F5D4]"
+                  >
+                    <option value="all">Todos os temas (50)</option>
+                    <option value="Física & Cosmologia">Física &amp; Cosmologia</option>
+                    <option value="Consciência & Mente">Consciência &amp; Mente</option>
+                    <option value="Realidade & Percepção">Realidade &amp; Percepção</option>
+                    <option value="Filosofia & Ciência">Filosofia &amp; Ciência</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="questionsGrid" class="grid gap-4 md:grid-cols-2"></div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- SEÇÃO B: MISSÕES PRÁTICAS                            -->
+          <!-- ===================================================== -->
+          <section id="sec-tarefas" class="lab-section hidden space-y-5">
+            <div class="glass-panel rounded-3xl p-6">
+              <p class="font-mono text-xs font-bold uppercase tracking-widest text-purple-300">Laboratório de Campo</p>
+              <h2 class="mt-1 text-2xl font-extrabold text-white">Missões Práticas</h2>
+              <p class="mt-1.5 text-sm text-slate-300">
+                Cada missão concluída soma <strong>+150 XP</strong> e registra no log local.
+              </p>
+            </div>
+            <div id="missionsContainer" class="grid gap-4 md:grid-cols-2"></div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- SEÇÃO C: DESAFIO RELÂMPAGO                            -->
+          <!-- ===================================================== -->
+          <section id="sec-desafio" class="lab-section hidden space-y-5">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 neon-violet space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#00F5D4]">Modo Ativo • 2 Minutos</p>
+                  <h2 class="mt-1 text-2xl font-extrabold text-white">Desafio Relâmpago</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div id="timerDisplay" class="rounded-2xl border border-[#00F5D4]/40 bg-[#070B14] px-4 py-2.5 font-mono text-xl font-extrabold text-[#00F5D4]">
+                    02:00
+                  </div>
+                  <button type="button" id="toggleTimerBtn" class="rounded-xl bg-[#00F5D4] px-4 py-2.5 text-xs font-extrabold text-[#070B14] hover:brightness-110">
+                    Iniciar
+                  </button>
+                  <button type="button" id="resetTimerBtn" class="rounded-xl border border-slate-700 bg-[#070B14] px-3 py-2.5 text-xs font-semibold text-slate-200">
+                    Zerar
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-800 bg-[#070B14]/85 p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="challengeNumberBadge" class="font-mono text-xs font-bold text-[#00F5D4]">PERGUNTA 01/50</span>
+                  <span id="challengeCatBadge" class="rounded-full border border-[#7B2CBF]/50 bg-[#7B2CBF]/20 px-3 py-0.5 text-xs font-semibold text-purple-200">Física &amp; Cosmologia</span>
+                </div>
+                <h3 id="challengeQuestionText" class="text-xl font-extrabold text-white sm:text-2xl"></h3>
+                <p id="challengeParePense" class="rounded-xl border-l-4 border-[#00F5D4] bg-[#0D1322] px-4 py-3 text-sm italic text-slate-200"></p>
+                <div class="rounded-xl border border-purple-500/30 bg-[#7B2CBF]/10 p-4">
+                  <p class="font-mono text-xs font-bold uppercase text-purple-200">Tarefa de 2 minutos</p>
+                  <p id="challengeTaskText" class="mt-1.5 text-sm text-slate-100"></p>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label for="challengeNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  Sua tese rápida / rascunho para Stories
+                </label>
+                <textarea
+                  id="challengeNotesInput"
+                  rows="3"
+                  placeholder="Escreva uma frase forte em 2 minutos..."
+                  class="w-full rounded-2xl border border-slate-700 bg-[#070B14] p-4 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00F5D4]"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <button type="button" id="drawChallengeBtn" class="rounded-xl bg-[#7B2CBF] px-5 py-3 text-xs font-extrabold text-white transition hover:brightness-110">
+                  Sortear nova pergunta
+                </button>
+                <button type="button" id="saveChallengeToJournalBtn" class="rounded-xl border border-[#00F5D4]/50 bg-[#00F5D4]/15 px-5 py-3 text-xs font-bold text-[#00F5D4] transition hover:bg-[#00F5D4]/25">
+                  Salvar no Caderno (+50 XP)
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- SEÇÃO D: CADERNO DO EXPLORADOR                        -->
+          <!-- ===================================================== -->
+          <section id="sec-caderno" class="lab-section hidden space-y-5">
+            <div class="glass-panel rounded-3xl p-6 space-y-4">
+              <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                  <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#00F5D4]">Diário de Insights</p>
+                  <h2 class="mt-1 text-2xl font-extrabold text-white">Caderno do Explorador</h2>
+                  <p class="mt-1 text-sm text-slate-300">
+                    Suas reflexões, missões e exportações prontas para o Instagram.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="copyStoriesBtn" class="rounded-xl bg-[#00F5D4] px-4 py-2.5 text-xs font-extrabold text-[#070B14] hover:brightness-110">
+                    Copiar para Stories
+                  </button>
+                  <button type="button" id="exportJsonBtn" class="rounded-xl border border-[#7B2CBF]/60 bg-[#7B2CBF]/20 px-4 py-2.5 text-xs font-bold text-purple-100 hover:bg-[#7B2CBF]/30">
+                    Exportar JSON
+                  </button>
+                  <button type="button" id="exportTxtBtn" class="rounded-xl border border-slate-700 bg-[#070B14] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-slate-500">
+                    Exportar TXT
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-800 bg-[#070B14]/80 p-4">
+                <p class="font-mono text-xs font-bold uppercase text-[#00F5D4]">Prévia formatada para Stories</p>
+                <pre id="storiesPreviewBox" class="mt-2 whitespace-pre-wrap rounded-xl border border-slate-800 bg-[#0D1322] p-4 font-mono text-xs leading-relaxed text-slate-200"></pre>
+              </div>
+            </div>
+
+            <div id="journalEntriesList" class="space-y-3"></div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- SEÇÃO E: PAINEL ADM DO CRIADOR                        -->
+          <!-- ===================================================== -->
+          <section id="sec-admin" class="lab-section hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 neon-violet space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="font-mono text-xs font-bold uppercase tracking-widest text-[#00F5D4]">Controle do Criador</p>
+                  <h2 class="mt-1 text-2xl font-extrabold text-white">Painel ADM — Chaves &amp; Alunos</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="exportAdminJsonBtn" class="rounded-xl border border-[#00F5D4]/50 bg-[#00F5D4]/15 px-3.5 py-2 text-xs font-bold text-[#00F5D4] hover:bg-[#00F5D4]/25">
+                    Exportar Backup JSON
+                  </button>
+                  <label class="cursor-pointer rounded-xl border border-slate-700 bg-[#070B14] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500">
+                    Importar JSON
+                    <input id="importAdminJsonInput" type="file" accept="application/json" class="hidden" />
+                  </label>
+                  <button type="button" id="lockAdminBtn" class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/25">
+                    Bloquear ADM
+                  </button>
+                </div>
+              </div>
+
+              <div id="adminKpis" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+
+              <!-- Gerador de chaves -->
+              <form id="createKeyForm" class="grid gap-3 rounded-2xl border border-slate-800 bg-[#070B14]/80 p-4 sm:grid-cols-4 sm:items-end">
+                <div>
+                  <label for="newBuyerName" class="block text-[11px] font-semibold uppercase text-slate-400">Nome / apelido</label>
+                  <input id="newBuyerName" type="text" placeholder="Ex.: Ana Silva" class="mt-1 w-full rounded-xl border border-slate-700 bg-[#0D1322] px-3 py-2.5 text-xs text-white outline-none focus:border-[#00F5D4]" />
+                </div>
+                <div>
+                  <label for="newBuyerEmail" class="block text-[11px] font-semibold uppercase text-slate-400">E-mail comprador</label>
+                  <input id="newBuyerEmail" type="email" required placeholder="ana@email.com" class="mt-1 w-full rounded-xl border border-slate-700 bg-[#0D1322] px-3 py-2.5 text-xs text-white outline-none focus:border-[#00F5D4]" />
+                </div>
+                <div>
+                  <label for="newOrderId" class="block text-[11px] font-semibold uppercase text-slate-400">Identificador</label>
+                  <input id="newOrderId" type="text" placeholder="PED-1042" class="mt-1 w-full rounded-xl border border-slate-700 bg-[#0D1322] px-3 py-2.5 font-mono text-xs text-white outline-none focus:border-[#00F5D4]" />
+                </div>
+                <button type="submit" class="rounded-xl bg-[#00F5D4] px-4 py-2.5 text-xs font-extrabold text-[#070B14] hover:brightness-110">
+                  + Gerar CDC-XXXX-XXXX
+                </button>
+              </form>
+
+              <!-- Alterar PIN ADM -->
+              <div class="rounded-2xl border border-slate-800 bg-[#070B14]/80 p-4">
+                <label for="newAdminPinInput" class="block font-mono text-xs font-bold uppercase text-[#00F5D4]">Alterar PIN / Senha ADM</label>
+                <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <input id="newAdminPinInput" type="password" placeholder="Novo PIN (mín. 4 caracteres)" class="flex-1 rounded-xl border border-slate-700 bg-[#0D1322] px-3 py-2.5 font-mono text-xs text-white outline-none focus:border-[#00F5D4]" />
+                  <button type="button" id="saveAdminPinBtn" class="rounded-xl border border-[#00F5D4]/50 bg-[#00F5D4]/15 px-4 py-2.5 text-xs font-bold text-[#00F5D4] hover:bg-[#00F5D4]/25">
+                    Salvar PIN
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Busca e tabela de alunos/chaves -->
+            <div class="glass-panel rounded-3xl p-6 space-y-4">
+              <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <h3 class="text-lg font-extrabold text-white">Compradores &amp; Chaves</h3>
+                <input
+                  id="adminSearchInput"
+                  type="search"
+                  placeholder="Buscar por e-mail, chave ou status..."
+                  class="w-full rounded-xl border border-slate-700 bg-[#070B14] px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-[#00F5D4] sm:w-72"
+                />
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-800 font-mono text-[11px] uppercase text-slate-400">
+                      <th class="py-2.5 pr-3">Chave</th>
+                      <th class="py-2.5 pr-3">Comprador</th>
+                      <th class="py-2.5 pr-3">Status</th>
+                      <th class="py-2.5 pr-3">XP / 50Q / Missões</th>
+                      <th class="py-2.5 pr-3">Último acesso</th>
+                      <th class="py-2.5 text-right">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminBuyersTbody" class="divide-y divide-slate-800/70"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Log de atividades filtrável -->
+            <div class="glass-panel rounded-3xl p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg font-extrabold text-white">Log de Atividades</h3>
+                <div class="flex flex-wrap gap-2">
+                  <select id="logBuyerFilterSelect" class="rounded-xl border border-slate-700 bg-[#070B14] px-3 py-2 text-xs text-white outline-none focus:border-[#00F5D4]">
+                    <option value="all">Todos os compradores</option>
+                  </select>
+                  <select id="logTypeFilterSelect" class="rounded-xl border border-slate-700 bg-[#070B14] px-3 py-2 text-xs text-white outline-none focus:border-[#00F5D4]">
+                    <option value="all">Todos os eventos</option>
+                    <option value="login">Login</option>
+                    <option value="complete">Perguntas</option>
+                    <option value="mission">Missões</option>
+                    <option value="challenge">Desafio</option>
+                    <option value="export">Exportações</option>
+                    <option value="key_created">Chaves criadas</option>
+                    <option value="status">Status alterado</option>
+                  </select>
+                </div>
+              </div>
+              <div id="adminLogsList" class="max-h-96 space-y-2 overflow-y-auto pr-1"></div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <footer class="border-t border-slate-800/80 px-4 py-4 sm:px-8">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <span>Em GitHub Pages estático, os dados de chaves, progresso e logs ficam salvos neste navegador/dispositivo.</span>
+          <button
+            type="button"
+            id="openAdminLabFooterBtn"
+            class="rounded-lg border border-slate-800 bg-[#0D1322]/80 px-3 py-1.5 font-mono text-[11px] text-slate-400 transition hover:border-[#7B2CBF]/60 hover:text-purple-200"
+          >
+            Acesso ADM
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DB_KEY = 'cdc_platform_db_v2';
+      const SESSION_KEY = 'cdc_session_v2';
+      const DEFAULT_ADMIN_PIN = 'CDC-ADM-2026';
+
+      const QUESTIONS = [
+        { n: 1, cat: 'Física & Cosmologia', q: 'E se o tempo não existir como sentimos?', exp: 'A relatividade mostra que o tempo não passa exatamente do mesmo modo para todos. Movimento e gravidade alteram a passagem medida pelos relógios.', pare: 'Se o tempo é relativo, o que exatamente significa "agora"?' },
+        { n: 2, cat: 'Consciência & Mente', q: 'Você realmente escolhe seus pensamentos?', exp: 'Seu cérebro processa memórias, emoções e informações antes de uma decisão chegar à consciência. Isso não resolve o livre-arbítrio, mas torna a pergunta muito mais profunda.', pare: 'Quanto da sua escolha você realmente controla?' },
+        { n: 3, cat: 'Física & Cosmologia', q: 'Por que existe algo em vez de nada?', exp: 'A cosmologia descreve a evolução do universo, mas explicar como ele evoluiu não é o mesmo que responder por que existe realidade.', pare: 'Uma explicação para o universo também explicaria por que ele existe?' },
+        { n: 4, cat: 'Realidade & Percepção', q: 'A realidade é aquilo que percebemos?', exp: 'Nossos sentidos captam apenas uma pequena parte da informação disponível. O cérebro transforma sinais em uma experiência coerente do mundo.', pare: 'Você vê a realidade ou o modelo que seu cérebro constrói?' },
+        { n: 5, cat: 'Física & Cosmologia', q: 'O universo é infinito?', exp: 'Ainda não sabemos se o universo total é finito ou infinito. O universo observável é apenas a região cuja luz conseguiu chegar até nós.', pare: 'Se for infinito, o que poderia existir além dele?' },
+        { n: 6, cat: 'Física & Cosmologia', q: 'O universo está expandindo para onde?', exp: 'A expansão cosmológica não precisa ser entendida como uma explosão dentro de um espaço vazio. É o próprio espaço entre grandes estruturas que evolui.', pare: 'E se "para onde?" for uma pergunta inadequada para o cosmos?' },
+        { n: 7, cat: 'Consciência & Mente', q: 'Você é a mesma pessoa de dez anos atrás?', exp: 'Seu corpo, memórias e personalidade mudaram, mas existe uma sensação de continuidade. A identidade pessoal é uma questão que cruza cérebro, memória e filosofia.', pare: 'O que precisa permanecer para você continuar sendo você?' },
+        { n: 8, cat: 'Realidade & Percepção', q: 'E se existirem outras versões de você?', exp: 'Alguns modelos cosmológicos e interpretações discutem cenários de múltiplas regiões, mas isso não comprova outras versões de pessoas. Hipótese não é evidência.', pare: 'O que transformaria uma possibilidade em fato?' },
+        { n: 9, cat: 'Consciência & Mente', q: 'A consciência pode existir sem cérebro?', exp: 'Não temos evidência científica de consciência independente de um sistema físico capaz de sustentar processos mentais. Ainda não sabemos explicar completamente a experiência subjetiva.', pare: 'Por que atividade neural produz uma experiência em primeira pessoa?' },
+        { n: 10, cat: 'Consciência & Mente', q: 'O cérebro inventa o presente?', exp: 'Percepção envolve sinais sensoriais, memória e expectativas. O cérebro não é uma câmera passiva: ele interpreta e atualiza seu modelo do mundo.', pare: 'Seu "agora" poderia ser uma reconstrução?' },
+        { n: 11, cat: 'Física & Cosmologia', q: 'E se encontrarmos vida extraterrestre?', exp: 'Até uma célula extraterrestre mudaria nossa compreensão sobre a origem e a frequência da vida. Até hoje, não há confirmação científica de vida fora da Terra.', pare: 'A maior descoberta da história poderia começar com uma única célula.' },
+        { n: 12, cat: 'Física & Cosmologia', q: 'Por que o céu é escuro à noite?', exp: 'A idade finita do universo observável, sua expansão e outros fatores ajudam a explicar por que o céu noturno não é uniformemente brilhante.', pare: 'Uma pergunta simples ajudou a revelar a história do cosmos.' },
+        { n: 13, cat: 'Física & Cosmologia', q: 'O que existe dentro de um buraco negro?', exp: 'Além do horizonte de eventos, a descrição clássica da relatividade chega a um limite. Entender plenamente o interior provavelmente exige uma teoria quântica da gravidade.', pare: 'E se os buracos negros forem onde nossas teorias deixam de funcionar?' },
+        { n: 14, cat: 'Física & Cosmologia', q: 'O universo tem uma borda?', exp: 'Existe um horizonte observável, mas isso não significa que exista uma parede física no fim do universo.', pare: 'Um limite de observação é diferente de um limite da realidade.' },
+        { n: 15, cat: 'Filosofia & Ciência', q: 'A matemática foi inventada ou descoberta?', exp: 'Criamos símbolos e sistemas matemáticos, mas estruturas matemáticas descrevem padrões físicos com uma eficácia surpreendente.', pare: 'Por que uma linguagem abstrata descreve estrelas e átomos?' },
+        { n: 16, cat: 'Filosofia & Ciência', q: 'O acaso existe de verdade?', exp: 'A mecânica quântica descreve resultados em termos probabilísticos, embora o significado filosófico disso continue sendo debatido.', pare: 'Se há acaso fundamental, o que isso muda sobre destino?' },
+        { n: 17, cat: 'Física & Cosmologia', q: 'O que significa estar vivo?', exp: 'Vida envolve organização, metabolismo, reprodução e evolução, mas casos como vírus mostram que a definição não é tão simples.', pare: 'Onde termina a química e começa a vida?' },
+        { n: 18, cat: 'Consciência & Mente', q: 'Por que envelhecemos?', exp: 'O envelhecimento envolve danos moleculares, alterações celulares e perda gradual de mecanismos de manutenção. Não existe uma causa única.', pare: 'Se a vida se mantém, por que não para de envelhecer?' },
+        { n: 19, cat: 'Consciência & Mente', q: 'O cérebro pode compreender a si mesmo?', exp: 'O cérebro é o instrumento usado para estudar a própria mente. Isso é possível, mas cria desafios únicos para um sistema que observa a si mesmo.', pare: 'Até onde uma mente consegue compreender a própria mente?' },
+        { n: 20, cat: 'Física & Cosmologia', q: 'O que havia antes do Big Bang?', exp: 'Se o próprio tempo estiver ligado à história inicial do universo, "antes" pode não ter o significado cotidiano que imaginamos.', pare: 'E se "antes do tempo" for uma contradição?' },
+        { n: 21, cat: 'Filosofia & Ciência', q: 'O universo precisa ter um propósito?', exp: 'A ciência descreve mecanismos e evidências; propósito é uma questão diferente, mais ligada à filosofia e à existência.', pare: 'O universo precisa de um objetivo para sua existência ter significado?' },
+        { n: 22, cat: 'Física & Cosmologia', q: 'Por que existe mais matéria que antimatéria?', exp: 'O universo observável apresenta uma assimetria entre matéria e antimatéria. A origem completa dessa diferença continua sendo uma questão aberta.', pare: 'Uma pequena diferença inicial pode ter permitido que você existisse.' },
+        { n: 23, cat: 'Física & Cosmologia', q: 'O que é o vazio?', exp: 'O vácuo quântico não é simplesmente um nada absoluto; campos e propriedades físicas continuam fazendo parte da descrição.', pare: 'Talvez o nada absoluto seja impossível de definir.' },
+        { n: 24, cat: 'Consciência & Mente', q: 'Se você perder suas memórias, continuará sendo você?', exp: 'Memória participa da identidade, mas corpo, personalidade, hábitos e relações também contribuem para a continuidade pessoal.', pare: 'Quanto da sua identidade está guardado na memória?' },
+        { n: 25, cat: 'Consciência & Mente', q: 'Por que sonhamos?', exp: 'Sonhos envolvem atividade cerebral durante o sono. Há hipóteses sobre memória e emoções, mas nenhuma explica todos os sonhos.', pare: 'E se o sonho for uma janela para como o cérebro constrói experiências?' },
+        { n: 26, cat: 'Consciência & Mente', q: 'Uma IA pode ter consciência?', exp: 'Não existe consenso científico de que sistemas atuais tenham experiência subjetiva. Inteligência funcional e consciência podem ser coisas diferentes.', pare: 'Se uma máquina disser "eu sinto", como provaríamos?' },
+        { n: 27, cat: 'Realidade & Percepção', q: 'O que é uma pessoa: corpo, mente ou história?', exp: 'Biologia, psicologia e relações sociais capturam partes diferentes daquilo que chamamos de pessoa.', pare: 'Talvez você seja menos uma coisa e mais um processo.' },
+        { n: 28, cat: 'Realidade & Percepção', q: 'Podemos confiar totalmente nos sentidos?', exp: 'Nossos sentidos são úteis, mas limitados. Instrumentos científicos ampliam enormemente aquilo que conseguimos detectar.', pare: 'A ciência começa quando aprendemos a desconfiar da primeira impressão.' },
+        { n: 29, cat: 'Física & Cosmologia', q: 'O que aconteceria se a Terra parasse de girar?', exp: 'Uma interrupção súbita seria catastrófica por causa da inércia. A rotação também influencia atmosfera, oceanos e o ciclo de dia e noite.', pare: 'Às vezes percebemos algo quando imaginamos sua ausência.' },
+        { n: 30, cat: 'Filosofia & Ciência', q: 'Por que existem leis da natureza?', exp: 'A física descreve regularidades matemáticas, mas a pergunta de por que essas leis existem continua além das respostas definitivas da ciência.', pare: 'Descobrir como funciona responde por que existe uma lei?' },
+        { n: 31, cat: 'Filosofia & Ciência', q: 'Ciência e filosofia são opostas?', exp: 'A ciência testa modelos contra evidências; a filosofia analisa conceitos, argumentos e pressupostos. Elas frequentemente se encontram.', pare: 'Uma boa pergunta pode valer tanto quanto uma resposta.' },
+        { n: 32, cat: 'Filosofia & Ciência', q: 'O que é o infinito?', exp: 'Infinito não é simplesmente um número enorme. É uma ideia matemática de ausência de limite, com propriedades que desafiam a intuição.', pare: 'O infinito é um lugar ou uma ideia?' },
+        { n: 33, cat: 'Realidade & Percepção', q: 'Conseguimos imaginar uma quarta dimensão espacial?', exp: 'Nosso cérebro evoluiu para três dimensões espaciais, mas a matemática permite estudar dimensões maiores com precisão.', pare: 'Não visualizar algo significa que não podemos compreendê-lo?' },
+        { n: 34, cat: 'Filosofia & Ciência', q: 'O universo é determinista?', exp: 'Algumas teorias são determinísticas; a mecânica quântica é descrita probabilisticamente. As implicações filosóficas continuam abertas.', pare: 'Se tudo é causado, onde entra a liberdade?' },
+        { n: 35, cat: 'Consciência & Mente', q: 'O que é o “eu”?', exp: 'A experiência de ser um sujeito envolve memória, corpo, atenção e narrativa. A neurociência explica muitos mecanismos, mas a experiência subjetiva continua profunda.', pare: 'Talvez o "eu" seja uma história atualizada continuamente.' },
+        { n: 36, cat: 'Consciência & Mente', q: 'A memória é uma gravação?', exp: 'Não. Memórias podem ser reconstruídas e modificadas quando lembradas, o que ajuda a explicar falsas lembranças.', pare: 'Lembrar é acessar o passado ou reconstruí-lo?' },
+        { n: 37, cat: 'Realidade & Percepção', q: 'Por que o cérebro cria ilusões?', exp: 'O cérebro usa previsões e interpretações para processar informações rapidamente. A mesma estratégia que funciona pode produzir erros.', pare: 'Uma ilusão pode revelar como sua percepção funciona.' },
+        { n: 38, cat: 'Física & Cosmologia', q: 'Existe algo mais rápido que a luz?', exp: 'Na relatividade, informação não pode ser transmitida localmente acima da velocidade da luz no vácuo. Aparências de velocidades maiores não permitem comunicação superluminal.', pare: 'O limite da luz é também um limite para a causalidade.' },
+        { n: 39, cat: 'Física & Cosmologia', q: 'O que aconteceria se o Sol desaparecesse?', exp: 'A luz solar leva cerca de oito minutos para chegar à Terra. Uma mudança no Sol não seria percebida instantaneamente.', pare: 'Por alguns minutos, a Terra continuaria como se nada tivesse acontecido.' },
+        { n: 40, cat: 'Física & Cosmologia', q: 'Podemos viajar no tempo?', exp: 'A relatividade permite efeitos reais de dilatação temporal. Viajar ao passado é muito mais problemático e não tem confirmação experimental.', pare: 'Talvez viajar ao futuro seja uma propriedade da própria física.' },
+        { n: 41, cat: 'Física & Cosmologia', q: 'Como o universo pode acabar?', exp: 'Cenários dependem da expansão cósmica, matéria, energia escura e física fundamental. Um cenário possível é um futuro extremamente frio e diluído.', pare: 'O fim pode ser menos uma explosão e mais um silêncio.' },
+        { n: 42, cat: 'Física & Cosmologia', q: 'Se alienígenas existem, por que não os encontramos?', exp: 'Distâncias enormes, vida tecnológica rara, civilizações de curta duração e limitações das buscas são algumas possibilidades. O silêncio não prova que estamos sozinhos.', pare: 'Talvez o universo esteja cheio e ainda não saibamos ouvir.' },
+        { n: 43, cat: 'Filosofia & Ciência', q: 'A evolução tem um objetivo?', exp: 'Não. Evolução por seleção natural não é um plano consciente. Populações mudam ao longo das gerações por processos naturais.', pare: 'Ser humano não é o destino da evolução.' },
+        { n: 44, cat: 'Filosofia & Ciência', q: 'Por que a ciência muda de ideia?', exp: 'Porque conhecimento científico é revisável. Novas evidências podem corrigir, ampliar ou derrubar modelos anteriores.', pare: 'A força da ciência está em conseguir descobrir seus próprios erros.' },
+        { n: 45, cat: 'Física & Cosmologia', q: 'Qual é o maior mistério da ciência?', exp: 'Consciência, matéria escura, energia escura, origem da vida e gravidade quântica estão entre grandes questões abertas.', pare: 'Talvez o maior mistério seja uma pergunta que ainda não aprendemos a fazer.' },
+        { n: 46, cat: 'Realidade & Percepção', q: 'E se a realidade for maior do que observamos?', exp: 'Nossos sentidos e instrumentos têm limites. O universo observável também é limitado pelo tempo de viagem da luz.', pare: 'O desconhecido não é vazio: é aquilo que ainda não conseguimos acessar.' },
+        { n: 47, cat: 'Filosofia & Ciência', q: 'O que torna uma ideia verdadeira?', exp: 'Na ciência, ideias ganham força por previsões testáveis, evidências independentes e resistência a tentativas de refutação.', pare: 'Uma ideia bonita não basta. Ela precisa sobreviver à realidade.' },
+        { n: 48, cat: 'Consciência & Mente', q: 'Até onde a inteligência humana pode chegar?', exp: 'Inteligência pode ser ampliada por educação, colaboração, ferramentas e tecnologia, embora existam limites biológicos e cognitivos.', pare: 'Pensar melhor pode ser mais importante que apenas pensar mais.' },
+        { n: 49, cat: 'Filosofia & Ciência', q: 'E se estivermos errados sobre algo fundamental?', exp: 'A história da ciência mostra que ideias consideradas óbvias podem mudar quando surgem novas evidências. Isso é um convite à humildade intelectual.', pare: 'Qual crença sua você teria coragem de colocar à prova?' },
+        { n: 50, cat: 'Realidade & Percepção', q: 'O que você faria se descobrisse que a realidade é muito diferente do que imagina?', exp: 'A maior transformação talvez não seja descobrir uma nova galáxia, mas perceber que nossos próprios modelos mentais eram pequenos demais.', pare: 'Talvez a mente mais inteligente não seja a que sabe tudo mas a que continua disposta a questionar.' },
+      ];
+
+      const MISSIONS = [
+        { id: 'teste-agora', tag: 'MISSÃO 01 • PERCEPÇÃO', title: 'Teste do Agora', desc: 'Separe o fato observável de hoje do atraso sensorial e da narrativa emocional.', placeholder: 'Ex.: O relógio marca 08:10; a interpretação foi atraso intencional.' },
+        { id: 'auditoria-vies', tag: 'MISSÃO 02 • COGNIÇÃO', title: 'Auditoria de Viés Diário', desc: 'Identifique 1 crença ou compra por impulso e defina o teste que a refutaria.', placeholder: 'Ex.: Esperei 24h antes de decidir sobre o gasto.' },
+        { id: 'caca-modelo', tag: 'MISSÃO 03 • EPISTEMOLOGIA', title: 'Caça ao Modelo Mental', desc: 'Escreva a evidência mais forte que derrubaria uma opinião sua.', placeholder: 'Ex.: Qual dado mudaria minha posição sobre este tema?' },
+        { id: 'experimento-24h', tag: 'MISSÃO 04 • CAMPO', title: 'Experimento de 24h', desc: 'Responda a afirmações precipitadas com uma pergunta investigativa.', placeholder: 'Ex.: Perguntei qual evidência sustenta a afirmação.' },
+      ];
+
+      const CHALLENGE_TASKS = [
+        'Grave um áudio de 30s defendendo o lado oposto da sua primeira intuição.',
+        'Escreva um gancho de 1 linha para Reels sem usar respostas prontas.',
+        'Explique o conceito para um amigo usando apenas 1 analogia cotidiana.',
+        'Liste 1 coisa que você sabe e 1 limite do que a ciência ainda não resolveu.',
+      ];
+
+      function nowBR() {
+        return new Date().toLocaleString('pt-BR');
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function createEmptyProgress() {
+        return {
+          explored: {},
+          revealed: {},
+          answers: {},
+          missions: {},
+          challengeIndex: 0,
+          challengeDraft: '',
+          journalExtras: [],
+        };
+      }
+
+      function createDefaultDB() {
+        return {
+          adminPin: DEFAULT_ADMIN_PIN,
+          buyers: {},
+          logs: [],
+        };
+      }
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(DB_KEY);
+          if (!raw) return createDefaultDB();
+          const parsed = JSON.parse(raw);
+          return {
+            adminPin: parsed.adminPin || DEFAULT_ADMIN_PIN,
+            buyers: parsed.buyers && typeof parsed.buyers === 'object' ? parsed.buyers : {},
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          };
+        } catch (err) {
+          return createDefaultDB();
+        }
+      }
+
+      let db = loadDB();
+      let session = loadSession();
+      let adminUnlocked = false;
+      let activeNav = 'perguntas';
+      let timerSeconds = 120;
+      let timerInterval = null;
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (parsed && parsed.key && parsed.email) return parsed;
+        } catch (err) {}
+        return null;
+      }
+
+      function saveDB() {
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify(db));
+        } catch (err) {}
+      }
+
+      function saveSession() {
+        try {
+          if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+          else localStorage.removeItem(SESSION_KEY);
+        } catch (err) {}
+      }
+
+      function generateCDCKey() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const block = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+        let code = `CDC-${block()}-${block()}`;
+        while (db.buyers[code]) code = `CDC-${block()}-${block()}`;
+        return code;
+      }
+
+      function getCurrentBuyer() {
+        if (!session || !session.key) return null;
+        return db.buyers[session.key] || null;
+      }
+
+      function computeBuyerStats(buyer) {
+        const p = buyer?.progress || createEmptyProgress();
+        const exploredCount = Object.values(p.explored || {}).filter(Boolean).length;
+        const answersCount = Object.values(p.answers || {}).filter((v) => String(v || '').trim().length > 0).length;
+        const missionsCount = MISSIONS.filter((m) => Boolean(p.missions?.[m.id]?.done)).length;
+        const xp = exploredCount * 20 + answersCount * 35 + missionsCount * 150 + (p.journalExtras?.length || 0) * 50;
+        const level = Math.max(1, Math.floor(xp / 250) + 1);
+        const pct = Math.round(((exploredCount + missionsCount * 3) / (50 + MISSIONS.length * 3)) * 100);
+        return { exploredCount, answersCount, missionsCount, xp, level, pct };
+      }
+
+      function addLog(type, detail, keyOverride, emailOverride) {
+        const buyer = getCurrentBuyer();
+        db.logs.unshift({
+          id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          time: nowBR(),
+          key: keyOverride || buyer?.key || 'ADM',
+          email: emailOverride || buyer?.email || '',
+          type,
+          detail,
+        });
+        if (db.logs.length > 400) db.logs.length = 400;
+        saveDB();
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const txt = document.getElementById('toastText');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function copyText(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(okMsg || 'Copiado.');
+        } catch (err) {
+          showToast('Falha ao copiar.');
+        }
+      }
+
+      function downloadFile(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Exportado: ${filename}`);
+        } catch (err) {
+          showToast('Erro ao exportar.');
+        }
+      }
+
+      // Captura ?email= e ?key= na URL, salva sessão e limpa URL
+      function consumeUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const urlKey = (params.get('key') || '').trim().toUpperCase();
+        const urlEmail = (params.get('email') || '').trim().toLowerCase();
+
+        if (urlKey && urlEmail) {
+          const existing = db.buyers[urlKey];
+          if (existing) {
+            existing.lastAccess = nowBR();
+            if (!existing.email) existing.email = urlEmail;
+          } else {
+            db.buyers[urlKey] = {
+              key: urlKey,
+              name: 'Comprador',
+              email: urlEmail,
+              orderId: 'URL',
+              status: 'active',
+              createdAt: nowBR(),
+              lastAccess: nowBR(),
+              progress: createEmptyProgress(),
+            };
+          }
+          session = { key: urlKey, email: urlEmail };
+          saveSession();
+          addLog('login', 'Ativação via URL.', urlKey, urlEmail);
+          saveDB();
+        }
+
+        if (params.has('key') || params.has('email')) {
+          params.delete('key');
+          params.delete('email');
+          const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      }
+
+      function isEditableBuyer(buyer) {
+        return Boolean(buyer && buyer.status === 'active');
+      }
+
+      function updateBuyerUI() {
+        const buyer = getCurrentBuyer();
+        document.getElementById('adminLockBadge').textContent = adminUnlocked ? 'ABERTO' : 'PIN';
+        if (!buyer) return;
+
+        const stats = computeBuyerStats(buyer);
+        document.getElementById('revokedBanner').classList.toggle('hidden', buyer.status !== 'revoked');
+        document.getElementById('pausedBanner').classList.toggle('hidden', buyer.status !== 'paused');
+
+        document.getElementById('sidebarBuyerEmail').textContent = buyer.email || session.email || 'Comprador';
+        document.getElementById('sidebarBuyerKey').textContent = `${buyer.key} • ${String(buyer.status || 'active').toUpperCase()}`;
+
+        document.getElementById('statExplored').textContent = `${stats.exploredCount} / 50`;
+        document.getElementById('statAnswers').textContent = String(stats.answersCount);
+        document.getElementById('statMissions').textContent = `${stats.missionsCount} / 4`;
+        document.getElementById('statLevelXp').textContent = `Nv. ${stats.level} • ${stats.xp} XP`;
+
+        document.getElementById('navCountExplored').textContent = `${stats.exploredCount}/50`;
+        document.getElementById('navCountMissions').textContent = `${stats.missionsCount}/4`;
+        document.getElementById('navCountNotes').textContent = String(stats.answersCount + (buyer.progress.journalExtras?.length || 0));
+
+        document.getElementById('sidebarProgressPct').textContent = `${stats.pct}%`;
+        document.getElementById('sidebarProgressBar').style.width = `${stats.pct}%`;
+        document.getElementById('sidebarXp').textContent = `${stats.xp} XP`;
+      }
+
+      function renderQuestions() {
+        const buyer = getCurrentBuyer();
+        if (!buyer) return;
+        const p = buyer.progress;
+        const term = (document.getElementById('searchQuestionsInput').value || '').trim().toLowerCase();
+        const cat = document.getElementById('categoryFilterSelect').value;
+        const statusFilter = document.getElementById('statusFilterSelect').value;
+        const grid = document.getElementById('questionsGrid');
+        grid.innerHTML = '';
+
+        const list = QUESTIONS.filter((item) => {
+          const isExp = Boolean(p.explored[item.n]);
+          const hasAns = Boolean((p.answers[item.n] || '').trim());
+          if (cat !== 'all' && item.cat !== cat) return false;
+          if (statusFilter === 'unexplored' && isExp) return false;
+          if (statusFilter === 'explored' && !isExp) return false;
+          if (statusFilter === 'answered' && !hasAns) return false;
+          if (!term) return true;
+          const numStr = pad2(item.n);
+          return (
+            item.q.toLowerCase().includes(term) ||
+            item.exp.toLowerCase().includes(term) ||
+            item.pare.toLowerCase().includes(term) ||
+            item.cat.toLowerCase().includes(term) ||
+            numStr.includes(term) ||
+            String(item.n) === term
+          );
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="glass-panel col-span-full rounded-2xl p-8 text-center text-sm text-slate-400">Nenhuma pergunta encontrada.</div>';
+          return;
+        }
+
+        list.forEach((item) => {
+          const isExp = Boolean(p.explored[item.n]);
+          const isRev = Boolean(p.revealed[item.n]);
+          const ans = p.answers[item.n] || '';
+
+          const card = document.createElement('article');
+          card.className = `glass-panel flex flex-col justify-between rounded-3xl p-5 ${isExp ? 'border-[#00F5D4]/40' : ''}`;
+          card.innerHTML = `
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-[#00F5D4]">${pad2(item.n)}/50</span>
+                <span class="rounded-full border border-[#7B2CBF]/40 bg-[#7B2CBF]/15 px-2.5 py-0.5 text-[11px] font-semibold text-purple-200">${item.cat}</span>
+              </div>
+              <h3 class="mt-3 text-lg font-extrabold leading-snug text-white">${item.q}</h3>
+              <div class="mt-3 rounded-xl border-l-2 border-[#00F5D4] bg-[#070B14]/80 px-3.5 py-2.5 text-xs text-slate-200">
+                <span class="font-mono font-bold text-[#00F5D4]">PARE E PENSE:</span> ${item.pare}
+              </div>
+              <div class="mt-3">
+                <label class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sua reflexão</label>
+                <textarea rows="2" data-answer-n="${item.n}" placeholder="Escreva sua hipótese..." class="q-answer w-full rounded-xl border border-slate-700/90 bg-[#070B14] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-[#00F5D4]">${escapeHTML(ans)}</textarea>
+              </div>
+              <div class="mt-3 ${isRev ? '' : 'hidden'} rounded-xl border border-slate-800 bg-[#070B14]/90 p-3.5 text-xs leading-relaxed text-slate-300">
+                <span class="font-mono font-bold text-purple-300">EXPLICAÇÃO:</span> ${item.exp}
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3.5">
+              <button type="button" data-reveal-n="${item.n}" class="rounded-xl border border-[#7B2CBF]/60 bg-[#7B2CBF]/20 px-3 py-2 text-xs font-bold text-purple-100 hover:bg-[#7B2CBF]/30">
+                ${isRev ? 'Ocultar explicação' : 'Revelar explicação'}
+              </button>
+              <button type="button" data-explore-n="${item.n}" class="rounded-xl px-3 py-2 text-xs font-extrabold transition ${
+                isExp ? 'bg-[#00F5D4] text-[#070B14]' : 'border border-[#00F5D4]/50 bg-[#00F5D4]/10 text-[#00F5D4] hover:bg-[#00F5D4]/20'
+              }">
+                ${isExp ? '✓ Concluída' : 'Marcar concluída'}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderMissions() {
+        const buyer = getCurrentBuyer();
+        if (!buyer) return;
+        const container = document.getElementById('missionsContainer');
+        container.innerHTML = '';
+
+        MISSIONS.forEach((m) => {
+          const rec = buyer.progress.missions[m.id] || { done: false, text: '' };
+          const card = document.createElement('article');
+          card.className = `glass-panel flex flex-col justify-between rounded-3xl p-5 ${rec.done ? 'border-[#00F5D4]/50' : ''}`;
+          card.innerHTML = `
+            <div>
+              <span class="font-mono text-[11px] font-bold text-[#00F5D4]">${m.tag}</span>
+              <h3 class="mt-1.5 text-lg font-extrabold text-white">${m.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${m.desc}</p>
+              <textarea rows="3" data-mission-id="${m.id}" placeholder="${m.placeholder}" class="m-text mt-3.5 w-full rounded-xl border border-slate-700 bg-[#070B14] p-3 text-xs text-white placeholder-slate-500 outline-none focus:border-[#00F5D4]">${escapeHTML(rec.text || '')}</textarea>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-purple-300">+150 XP</span>
+              <button type="button" data-mission-toggle="${m.id}" class="rounded-xl px-4 py-2 text-xs font-extrabold transition ${
+                rec.done ? 'bg-[#00F5D4] text-[#070B14]' : 'border border-[#00F5D4]/50 bg-[#00F5D4]/15 text-[#00F5D4] hover:bg-[#00F5D4]/25'
+              }">
+                ${rec.done ? '✓ Missão concluída' : 'Concluir missão'}
+              </button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderChallenge() {
+        const buyer = getCurrentBuyer();
+        if (!buyer) return;
+        const idx = (buyer.progress.challengeIndex || 0) % QUESTIONS.length;
+        const item = QUESTIONS[idx];
+        document.getElementById('challengeNumberBadge').textContent = `PERGUNTA ${pad2(item.n)}/50`;
+        document.getElementById('challengeCatBadge').textContent = item.cat;
+        document.getElementById('challengeQuestionText').textContent = item.q;
+        document.getElementById('challengeParePense').textContent = `PARE E PENSE: ${item.pare}`;
+        document.getElementById('challengeTaskText').textContent = CHALLENGE_TASKS[idx % CHALLENGE_TASKS.length];
+        document.getElementById('challengeNotesInput').value = buyer.progress.challengeDraft || '';
+      }
+
+      function formatTimer() {
+        document.getElementById('timerDisplay').textContent = `${pad2(Math.floor(timerSeconds / 60))}:${pad2(timerSeconds % 60)}`;
+      }
+
+      function buildStoriesSummary() {
+        const buyer = getCurrentBuyer();
+        const stats = computeBuyerStats(buyer);
+        const lastAns = Object.entries(buyer.progress.answers || {})
+          .filter(([, v]) => String(v || '').trim())
+          .slice(-3)
+          .map(([n, v]) => `• ${pad2(n)}/50: "${String(v).trim()}"`);
+        const lines = [
+          'CÓDIGO DA CIÊNCIA — DIÁRIO DO EXPLORADOR',
+          `Chave: ${buyer.key} | ${stats.exploredCount}/50 concluídas | Nv. ${stats.level} (${stats.xp} XP)`,
+          '“Não leia para encontrar respostas prontas. Leia para começar a questioná-las.”',
+        ];
+        if (lastAns.length) lines.push('', 'Últimos insights:', ...lastAns);
+        lines.push('', '#codigodaciencia #ciencia #filosofia #consciencia');
+        return lines.join('\n');
+      }
+
+      function renderJournal() {
+        const buyer = getCurrentBuyer();
+        if (!buyer) return;
+        document.getElementById('storiesPreviewBox').textContent = buildStoriesSummary();
+        const list = document.getElementById('journalEntriesList');
+        list.innerHTML = '';
+
+        const entries = [];
+        Object.entries(buyer.progress.answers || {}).forEach(([n, body]) => {
+          if (String(body || '').trim()) {
+            const qObj = QUESTIONS.find((q) => q.n === Number(n));
+            entries.push({ title: `Pergunta ${pad2(n)}/50 — ${qObj ? qObj.q : ''}`, meta: qObj ? qObj.cat : 'Reflexão', body: String(body).trim() });
+          }
+        });
+        (buyer.progress.journalExtras || []).forEach((ex, i) => {
+          entries.push({ title: ex.title || `Desafio #${i + 1}`, meta: 'Desafio 2 min', body: ex.body });
+        });
+
+        if (!entries.length) {
+          list.innerHTML = '<div class="glass-panel rounded-2xl p-6 text-center text-sm text-slate-400">Nenhuma reflexão salva ainda.</div>';
+          return;
+        }
+        entries.reverse().forEach((e) => {
+          const card = document.createElement('article');
+          card.className = 'glass-panel rounded-2xl p-5';
+          card.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-bold text-white">${escapeHTML(e.title)}</h3><span class="font-mono text-[11px] text-[#00F5D4]">${escapeHTML(e.meta)}</span></div><p class="mt-2 text-xs leading-relaxed text-slate-300">${escapeHTML(e.body)}</p>`;
+          list.appendChild(card);
+        });
+      }
+
+      function statusBadge(status) {
+        if (status === 'active') return '<span class="rounded-full bg-[#00F5D4]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#00F5D4]">ATIVA</span>';
+        if (status === 'paused') return '<span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-200">PAUSADA</span>';
+        return '<span class="rounded-full bg-rose-500/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-200">REVOGADA</span>';
+      }
+
+      function renderAdminPanel() {
+        if (!adminUnlocked) return;
+        const buyersArr = Object.values(db.buyers);
+        const activeCount = buyersArr.filter((b) => b.status === 'active').length;
+        const pausedCount = buyersArr.filter((b) => b.status === 'paused').length;
+        const revokedCount = buyersArr.filter((b) => b.status === 'revoked').length;
+
+        document.getElementById('adminKpis').innerHTML = `
+          <div class="rounded-2xl border border-slate-800 bg-[#070B14]/80 p-3.5"><p class="text-[11px] text-slate-400">Total Chaves</p><p class="mt-1 font-mono text-2xl font-extrabold text-white">${buyersArr.length}</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-[#070B14]/80 p-3.5"><p class="text-[11px] text-slate-400">Ativas</p><p class="mt-1 font-mono text-2xl font-extrabold text-[#00F5D4]">${activeCount}</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-[#070B14]/80 p-3.5"><p class="text-[11px] text-slate-400">Pausadas</p><p class="mt-1 font-mono text-2xl font-extrabold text-amber-300">${pausedCount}</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-[#070B14]/80 p-3.5"><p class="text-[11px] text-slate-400">Revogadas</p><p class="mt-1 font-mono text-2xl font-extrabold text-rose-300">${revokedCount}</p></div>
+        `;
+
+        const q = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+        const filteredBuyers = buyersArr.filter((b) =>
+          !q ||
+          b.key.toLowerCase().includes(q) ||
+          (b.email || '').toLowerCase().includes(q) ||
+          (b.name || '').toLowerCase().includes(q) ||
+          (b.status || '').toLowerCase().includes(q)
+        );
+
+        const tbody = document.getElementById('adminBuyersTbody');
+        tbody.innerHTML = '';
+        if (!filteredBuyers.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">Nenhuma chave encontrada.</td></tr>';
+        } else {
+          filteredBuyers.forEach((b) => {
+            const st = computeBuyerStats(b);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td class="py-3 pr-3 font-mono font-bold text-[#00F5D4]">${escapeHTML(b.key)}</td>
+              <td class="py-3 pr-3"><div class="font-semibold text-white">${escapeHTML(b.name || 'Comprador')}</div><div class="text-[11px] text-slate-400">${escapeHTML(b.email)} • ${escapeHTML(b.orderId || '-')}</div></td>
+              <td class="py-3 pr-3">${statusBadge(b.status)}</td>
+              <td class="py-3 pr-3 font-mono text-slate-200">${st.xp} XP • ${st.answersCount}/50 • ${st.missionsCount}/4</td>
+              <td class="py-3 pr-3 text-[11px] text-slate-400">${escapeHTML(b.lastAccess || '-')}</td>
+              <td class="py-3 text-right whitespace-nowrap space-x-1">
+                <button type="button" data-copy-link="${escapeHTML(b.key)}" class="rounded-lg border border-[#00F5D4]/50 bg-[#00F5D4]/10 px-2.5 py-1 text-[11px] font-bold text-[#00F5D4]">Link</button>
+                <button type="button" data-set-status="${escapeHTML(b.key)}" data-status="active" class="rounded-lg border border-slate-700 bg-[#070B14] px-2 py-1 text-[11px] font-semibold text-slate-200">Ativar</button>
+                <button type="button" data-set-status="${escapeHTML(b.key)}" data-status="paused" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[11px] font-semibold text-amber-200">Pausar</button>
+                <button type="button" data-set-status="${escapeHTML(b.key)}" data-status="revoked" class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] font-semibold text-rose-200">Revogar</button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        const buyerSelect = document.getElementById('logBuyerFilterSelect');
+        const prevBuyer = buyerSelect.value;
+        buyerSelect.innerHTML = '<option value="all">Todos os compradores</option>';
+        buyersArr.forEach((b) => {
+          const opt = document.createElement('option');
+          opt.value = b.key;
+          opt.textContent = `${b.key} (${b.email})`;
+          buyerSelect.appendChild(opt);
+        });
+        buyerSelect.value = buyersArr.some((b) => b.key === prevBuyer) ? prevBuyer : 'all';
+
+        const typeFilter = document.getElementById('logTypeFilterSelect').value;
+        const logs = db.logs.filter((l) =>
+          (buyerSelect.value === 'all' || l.key === buyerSelect.value) &&
+          (typeFilter === 'all' || l.type === typeFilter)
+        );
+
+        const logsContainer = document.getElementById('adminLogsList');
+        logsContainer.innerHTML = logs.length
+          ? logs.map((l) => `<div class="rounded-xl border border-slate-800/80 bg-[#070B14]/75 px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"><div><span class="font-mono font-bold text-[#00F5D4]">[${escapeHTML(l.type.toUpperCase())}]</span> <span class="font-semibold text-white">${escapeHTML(l.key)}</span> <span class="text-slate-400">${escapeHTML(l.email)}</span> <span class="text-slate-200">— ${escapeHTML(l.detail)}</span></div><span class="font-mono text-[10px] text-slate-500">${escapeHTML(l.time)}</span></div>`).join('')
+          : '<div class="rounded-xl border border-slate-800 p-4 text-center text-xs text-slate-400">Nenhum evento registrado para este filtro.</div>';
+      }
+
+      function switchNav(navId) {
+        if (navId === 'admin' && !adminUnlocked) {
+          openAdminModal();
+          return;
+        }
+        activeNav = navId;
+        document.querySelectorAll('.lab-section').forEach((sec) => sec.classList.toggle('hidden', sec.id !== `sec-${navId}`));
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          const active = btn.dataset.nav === navId;
+          btn.className = active
+            ? 'nav-item flex w-full items-center justify-between rounded-xl border border-[#00F5D4]/40 bg-[#00F5D4]/15 px-3.5 py-2.5 text-left text-sm font-bold text-[#00F5D4] transition'
+            : 'nav-item flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-slate-300 transition hover:bg-slate-800/60';
+        });
+        if (navId === 'caderno') renderJournal();
+        if (navId === 'desafio') renderChallenge();
+        if (navId === 'admin') renderAdminPanel();
+        closeDrawer();
+      }
+
+      function openLab(navId) {
+        document.getElementById('heroScreen').classList.add('hidden');
+        document.getElementById('labShell').classList.remove('hidden');
+        document.getElementById('labShell').classList.add('flex');
+        switchNav(navId || activeNav || 'perguntas');
+      }
+
+      function logoutToHero() {
+        session = null;
+        saveSession();
+        document.getElementById('labShell').classList.add('hidden');
+        document.getElementById('labShell').classList.remove('flex');
+        document.getElementById('heroScreen').classList.remove('hidden');
+        closeDrawer();
+      }
+
+      function openDrawer() {
+        document.getElementById('sidebarDrawer').classList.remove('-translate-x-full');
+        document.getElementById('drawerBackdrop').classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        document.getElementById('sidebarDrawer').classList.add('-translate-x-full');
+        document.getElementById('drawerBackdrop').classList.add('hidden');
+      }
+
+      function openAdminModal() {
+        if (adminUnlocked) {
+          openLab('admin');
+          return;
+        }
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminPinInput').value = '';
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        document.getElementById('adminLoginModal').classList.add('flex');
+      }
+
+      // Ativação limpa (E-mail + Chave de Acesso)
+      document.getElementById('buyerActivationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = (document.getElementById('buyerEmailInput').value || '').trim().toLowerCase();
+        const code = (document.getElementById('buyerCodeInput').value || '').trim().toUpperCase();
+        const errEl = document.getElementById('buyerAccessStatus');
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errEl.textContent = 'Informe um e-mail válido.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (code.length < 4) {
+          errEl.textContent = 'Informe uma chave de acesso válida.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const registered = db.buyers[code];
+        if (!registered) {
+          errEl.textContent = 'Chave não encontrada neste navegador. Verifique com o administrador ou use o Acesso ADM para gerar uma chave.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (registered.email && registered.email.toLowerCase() !== email) {
+          errEl.textContent = 'Esta chave está vinculada a outro e-mail.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        errEl.classList.add('hidden');
+        registered.lastAccess = nowBR();
+        session = { key: code, email };
+        saveSession();
+        addLog('login', 'Ativou sessão na tela inicial.', code, email);
+        saveDB();
+        updateBuyerUI();
+        renderQuestions();
+        renderMissions();
+        renderChallenge();
+        openLab('perguntas');
+        showToast('Acesso ativado.');
+      });
+
+      // Modal ADM
+      document.getElementById('openAdminFooterBtn').addEventListener('click', openAdminModal);
+      document.getElementById('openAdminLabFooterBtn').addEventListener('click', openAdminModal);
+      document.getElementById('sidebarAdminBtn').addEventListener('click', openAdminModal);
+      document.getElementById('closeAdminModalBtn').addEventListener('click', () => {
+        document.getElementById('adminLoginModal').classList.add('hidden');
+        document.getElementById('adminLoginModal').classList.remove('flex');
+      });
+
+      document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pin = (document.getElementById('adminPinInput').value || '').trim();
+        const errEl = document.getElementById('adminLoginError');
+        if (pin !== (db.adminPin || DEFAULT_ADMIN_PIN)) {
+          errEl.textContent = 'PIN de administrador incorreto.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        adminUnlocked = true;
+        document.getElementById('adminLoginModal').classList.add('hidden');
+        document.getElementById('adminLoginModal').classList.remove('flex');
+        addLog('admin', 'Abriu o Painel ADM.');
+        updateBuyerUI();
+        openLab('admin');
+        showToast('Painel ADM liberado.');
+      });
+
+      document.getElementById('lockAdminBtn').addEventListener('click', () => {
+        adminUnlocked = false;
+        updateBuyerUI();
+        if (getCurrentBuyer()) switchNav('perguntas');
+        else logoutToHero();
+        showToast('Painel ADM bloqueado.');
+      });
+
+      // Navegação & sair
+      document.querySelectorAll('.nav-item').forEach((btn) => btn.addEventListener('click', () => switchNav(btn.dataset.nav)));
+      document.getElementById('goToQuestionsFromManifestoBtn').addEventListener('click', () => switchNav('perguntas'));
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.getElementById('switchKeyBtn').addEventListener('click', logoutToHero);
+      document.getElementById('logoutMobileBtn').addEventListener('click', logoutToHero);
+
+      // Filtros de perguntas
+      document.getElementById('searchQuestionsInput').addEventListener('input', renderQuestions);
+      document.getElementById('categoryFilterSelect').addEventListener('change', renderQuestions);
+      document.getElementById('statusFilterSelect').addEventListener('change', renderQuestions);
+
+      // Interações nas 50 perguntas
+      document.getElementById('questionsGrid').addEventListener('click', (e) => {
+        const buyer = getCurrentBuyer();
+        if (!isEditableBuyer(buyer)) return showToast('Acesso inativo: alterações bloqueadas.');
+        const revBtn = e.target.closest('[data-reveal-n]');
+        if (revBtn) {
+          const n = Number(revBtn.dataset.revealN);
+          buyer.progress.revealed[n] = !buyer.progress.revealed[n];
+          buyer.lastAccess = nowBR();
+          addLog('complete', `Alternou explicação da pergunta ${pad2(n)}/50.`);
+          saveDB();
+          renderQuestions();
+          return;
+        }
+        const expBtn = e.target.closest('[data-explore-n]');
+        if (expBtn) {
+          const n = Number(expBtn.dataset.exploreN);
+          buyer.progress.explored[n] = !buyer.progress.explored[n];
+          buyer.lastAccess = nowBR();
+          addLog('complete', `Marcou pergunta ${pad2(n)}/50 como ${buyer.progress.explored[n] ? 'concluída' : 'pendente'}.`);
+          saveDB();
+          renderQuestions();
+          updateBuyerUI();
+        }
+      });
+
+      document.getElementById('questionsGrid').addEventListener('input', (e) => {
+        const ta = e.target.closest('.q-answer');
+        if (!ta) return;
+        const buyer = getCurrentBuyer();
+        if (!isEditableBuyer(buyer)) return;
+        const n = Number(ta.dataset.answerN);
+        buyer.progress.answers[n] = ta.value;
+        buyer.lastAccess = nowBR();
+        saveDB();
+        updateBuyerUI();
+      });
+
+      // Missões
+      document.getElementById('missionsContainer').addEventListener('input', (e) => {
+        const ta = e.target.closest('.m-text');
+        if (!ta) return;
+        const buyer = getCurrentBuyer();
+        if (!isEditableBuyer(buyer)) return;
+        const id = ta.dataset.missionId;
+        buyer.progress.missions[id] = { ...(buyer.progress.missions[id] || { done: false }), text: ta.value };
+        saveDB();
+      });
+
+      document.getElementById('missionsContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mission-toggle]');
+        if (!btn) return;
+        const buyer = getCurrentBuyer();
+        if (!isEditableBuyer(buyer)) return showToast('Acesso inativo.');
+        const id = btn.dataset.missionToggle;
+        const cur = buyer.progress.missions[id] || { done: false, text: '' };
+        cur.done = !cur.done;
+        buyer.progress.missions[id] = cur;
+        buyer.lastAccess = nowBR();
+        addLog('mission', `Missão ${id}: ${cur.done ? 'concluída (+150 XP)' : 'reaberta'}.`);
+        saveDB();
+        renderMissions();
+        updateBuyerUI();
+      });
+
+      // Desafio Relâmpago
+      document.getElementById('drawChallengeBtn').addEventListener('click', () => {
+        const buyer = getCurrentBuyer();
+        if (!buyer) return;
+        let next = Math.floor(Math.random() * QUESTIONS.length);
+        if (next === buyer.progress.challengeIndex) next = (next + 1) % QUESTIONS.length;
+        buyer.progress.challengeIndex = next;
+        buyer.progress.challengeDraft = '';
+        saveDB();
+        renderChallenge();
+      });
+
+      document.getElementById('challengeNotesInput').addEventListener('input', (e) => {
+        const buyer = getCurrentBuyer();
+        if (!isEditableBuyer(buyer)) return;
+        buyer.progress.challengeDraft = e.target.value;
+        saveDB();
+      });
+
+      document.getElementById('saveChallengeToJournalBtn').addEventListener('click', () => {
+        const buyer = getCurrentBuyer();
+        if (!isEditableBuyer(buyer)) return showToast('Acesso inativo.');
+        const draft = (document.getElementById('challengeNotesInput').value || '').trim();
+        if (!draft) return showToast('Escreva um rascunho antes de salvar.');
+        const q = QUESTIONS[(buyer.progress.challengeIndex || 0) % QUESTIONS.length];
+        buyer.progress.journalExtras.push({ title: `Desafio • ${pad2(q.n)}/50: ${q.q}`, body: draft });
+        buyer.progress.challengeDraft = '';
+        addLog('challenge', `Salvou Desafio Relâmpago da pergunta ${pad2(q.n)}/50 (+50 XP).`);
+        saveDB();
+        renderChallenge();
+        updateBuyerUI();
+        showToast('Salvo no Caderno (+50 XP).');
+      });
+
+      document.getElementById('toggleTimerBtn').addEventListener('click', (e) => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          e.currentTarget.textContent = 'Continuar';
+        } else {
+          e.currentTarget.textContent = 'Pausar';
+          timerInterval = setInterval(() => {
+            if (timerSeconds > 0) {
+              timerSeconds -= 1;
+              formatTimer();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              document.getElementById('toggleTimerBtn').textContent = 'Iniciar';
+              showToast('Tempo do Desafio Relâmpago encerrado.');
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('resetTimerBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerSeconds = 120;
+        formatTimer();
+        document.getElementById('toggleTimerBtn').textContent = 'Iniciar';
+      });
+
+      // Caderno
+      document.getElementById('copyStoriesBtn').addEventListener('click', () => {
+        addLog('export', 'Copiou resumo para Stories.');
+        saveDB();
+        copyText(buildStoriesSummary(), 'Resumo copiado para Stories.');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const buyer = getCurrentBuyer();
+        addLog('export', 'Exportou caderno em JSON.');
+        saveDB();
+        downloadFile(`codigo-da-ciencia-${buyer.key}.json`, JSON.stringify({ key: buyer.key, email: buyer.email, stats: computeBuyerStats(buyer), progress: buyer.progress }, null, 2), 'application/json;charset=utf-8');
+      });
+
+      document.getElementById('exportTxtBtn').addEventListener('click', () => {
+        const buyer = getCurrentBuyer();
+        addLog('export', 'Exportou caderno em TXT.');
+        saveDB();
+        const lines = [buildStoriesSummary(), '', '--- REFLEXÕES ---'];
+        QUESTIONS.forEach((q) => {
+          const ans = String(buyer.progress.answers[q.n] || '').trim();
+          if (ans || buyer.progress.explored[q.n]) {
+            lines.push(`${pad2(q.n)}/50 [${q.cat}] ${q.q}`);
+            if (ans) lines.push(`  Resposta: ${ans}`);
+          }
+        });
+        downloadFile(`codigo-da-ciencia-${buyer.key}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
+      });
+
+      // Ações ADM
+      document.getElementById('createKeyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('newBuyerName').value || '').trim() || 'Comprador';
+        const email = (document.getElementById('newBuyerEmail').value || '').trim().toLowerCase();
+        const orderId = (document.getElementById('newOrderId').value || '').trim().toUpperCase() || 'MANUAL';
+        if (!email) return showToast('Informe o e-mail do comprador.');
+        const key = generateCDCKey();
+        db.buyers[key] = { key, name, email, orderId, status: 'active', createdAt: nowBR(), lastAccess: '-', progress: createEmptyProgress() };
+        addLog('key_created', `Gerou chave ${key} (${orderId}).`, key, email);
+        saveDB();
+        document.getElementById('newBuyerName').value = '';
+        document.getElementById('newBuyerEmail').value = '';
+        document.getElementById('newOrderId').value = '';
+        renderAdminPanel();
+        showToast(`Chave criada: ${key}`);
+      });
+
+      document.getElementById('saveAdminPinBtn').addEventListener('click', () => {
+        const nextPin = (document.getElementById('newAdminPinInput').value || '').trim();
+        if (nextPin.length < 4) return showToast('Use ao menos 4 caracteres.');
+        db.adminPin = nextPin;
+        document.getElementById('newAdminPinInput').value = '';
+        addLog('admin', 'Atualizou o PIN de administrador.');
+        saveDB();
+        showToast('PIN ADM atualizado.');
+      });
+
+      document.getElementById('adminSearchInput').addEventListener('input', renderAdminPanel);
+      document.getElementById('logBuyerFilterSelect').addEventListener('change', renderAdminPanel);
+      document.getElementById('logTypeFilterSelect').addEventListener('change', renderAdminPanel);
+
+      document.getElementById('adminBuyersTbody').addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-link]');
+        if (copyBtn) {
+          const key = copyBtn.dataset.copyLink;
+          const b = db.buyers[key];
+          const base = window.location.origin + window.location.pathname;
+          const link = `${base}?email=${encodeURIComponent(b?.email || '')}&key=${encodeURIComponent(key)}`;
+          copyText(link, `Link de ${key} copiado.`);
+          return;
+        }
+        const stBtn = e.target.closest('[data-set-status]');
+        if (stBtn) {
+          const key = stBtn.dataset.setStatus;
+          const nextStatus = stBtn.dataset.status;
+          const b = db.buyers[key];
+          if (!b) return;
+          b.status = nextStatus;
+          addLog('status', `Status alterado para ${nextStatus}.`, key, b.email);
+          saveDB();
+          updateBuyerUI();
+          renderAdminPanel();
+          showToast(`Chave ${key}: ${nextStatus}.`);
+        }
+      });
+
+      document.getElementById('exportAdminJsonBtn').addEventListener('click', () => {
+        downloadFile('codigo-da-ciencia-backup.json', JSON.stringify(db, null, 2), 'application/json;charset=utf-8');
+      });
+
+      document.getElementById('importAdminJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (!parsed.buyers || typeof parsed.buyers !== 'object') return showToast('JSON inválido.');
+            db = {
+              adminPin: parsed.adminPin || db.adminPin || DEFAULT_ADMIN_PIN,
+              buyers: parsed.buyers,
+              logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            };
+            addLog('admin', `Importou backup JSON (${Object.keys(db.buyers).length} chaves).`);
+            saveDB();
+            updateBuyerUI();
+            renderAdminPanel();
+            showToast('Backup importado.');
+          } catch (err) {
+            showToast('Falha ao ler JSON.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Inicialização
+      consumeUrlParams();
+      formatTimer();
+      updateBuyerUI();
+      if (getCurrentBuyer()) {
+        renderQuestions();
+        renderMissions();
+        renderChallenge();
+        renderJournal();
+        openLab('perguntas');
+      }
+    })();
+  </script>
+</body>
+</html>
