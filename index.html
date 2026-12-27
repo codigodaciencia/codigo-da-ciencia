@@ -16,7 +16,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            mono: ['JetBrains Mono', 'monospace'],    
           },
           colors: {
             obsidian: '#070B14',
@@ -1652,15 +1652,27 @@
         showToast(`Chave criada: ${key}`);
       });
 
-      document.getElementById('saveAdminPinBtn').addEventListener('click', () => {
-        const nextPin = (document.getElementById('newAdminPinInput').value || '').trim();
-        if (nextPin.length < 4) return showToast('Use ao menos 4 caracteres.');
-        db.adminPin = nextPin;
-        document.getElementById('newAdminPinInput').value = '';
-        addLog('admin', 'Atualizou o PIN local/backup.');
-        saveDB();
-        showToast('PIN local atualizado.');
-      });
+      document.getElementById('saveAdminPinBtn').addEventListener('click', async () => {
+  const nextPin = (document.getElementById('newAdminPinInput').value || '').trim();
+  if (nextPin.length < 4) return showToast('Use ao menos 4 caracteres.');
+
+  if (sb && adminPinCache) {
+    const { data, error } = await sb.rpc('admin_atualizar_pin', {
+      p_pin_atual: adminPinCache,
+      p_pin_novo: nextPin,
+    });
+    if (error || !data?.ok) {
+      return showToast(data?.motivo || error?.message || 'Erro ao salvar PIN no Supabase.');
+    }
+    adminPinCache = nextPin;
+  }
+
+  db.adminPin = nextPin;
+  document.getElementById('newAdminPinInput').value = '';
+  addLog('admin', 'Atualizou o PIN de administrador na nuvem.');
+  saveDB();
+  showToast('PIN ADM atualizado em todos os aparelhos.');
+});
 
       document.getElementById('adminSearchInput').addEventListener('input', renderAdminPanel);
       document.getElementById('logBuyerFilterSelect').addEventListener('change', renderAdminPanel);
